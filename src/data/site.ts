@@ -38,7 +38,8 @@ export const site: SiteConfig = {
     linkedin: 'https://www.linkedin.com/in/bhaumiksingh10/',
     github: 'https://github.com/Bhaumiksingh10',
   },
-  resumeUrl: 'https://drive.google.com/file/d/1dnt5dabo-zCwvQWLEEqogzEvORej5jip/view?usp=drive_link',
+  // Software Engineer resume on Google Drive. To replace the PDF but keep this link: Drive → Manage versions → Upload new version.
+  resumeUrl: 'https://drive.google.com/file/d/1IQKflKgdn5erZCAq0DsnS9YmfvVrdSlE/view?usp=sharing',
   web3forms: { accessKey: 'd9434f5f-5f7e-42b2-b37d-cadc7193e5c1', hcaptcha: false },
   analytics: { provider: null, id: '' },
   seo: {
