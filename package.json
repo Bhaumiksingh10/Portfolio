@@ -3,7 +3,7 @@
   "type": "module",
   "version": "2.0.0",
   "private": true,
-  "description": "Freelance portfolio of Bhaumik Singh Chauhan — backend & web developer.",
+  "description": "Portfolio of Bhaumik Singh Chauhan — full-stack software developer.",
   "engines": {
     "node": ">=22.12.0"
   },

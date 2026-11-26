@@ -6,7 +6,6 @@ import MetricList from '../../components/ui/MetricList.astro';
 import TagList from '../../components/ui/TagList.astro';
 import CTASection from '../../components/ui/CTASection.astro';
 import Icon from '../../components/ui/Icon.astro';
-import { getService } from '../../data/services';
 import { getWork, type WorkEntry } from '../../lib/work';
 import { withBase } from '../../lib/url';
 
@@ -28,7 +27,6 @@ interface Props {
 const { entry, index, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const { title, summary, contextLabel, role, period, stack, metrics, badge, pdf, pdfLabel, repo, live } = entry.data;
-const relatedServices = entry.data.services.map(getService);
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
@@ -103,27 +101,14 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
           }
         </div>
 
-        {
-          relatedServices.length > 0 && (
-            <div class="sticky need">
-              <p class="need-title">need something similar?</p>
-              <ul>
-                {relatedServices.map((service) => (
-                  <li>
-                    <a href={withBase(`/services/#${service.id}`)}>{service.title}</a>
-                  </li>
-                ))}
-              </ul>
-              <a class="btn btn-primary btn-sm" href={withBase(`/contact/?service=${relatedServices[0].id}`)}>
-                Start a project
-              </a>
-            </div>
-          )
-        }
+        <div class="sticky need">
+          <p class="need-title">hiring a developer?</p>
+          <a class="btn btn-primary btn-sm" href={withBase('/contact/')}>Get in touch</a>
+        </div>
       </aside>
     </div>
 
-    <nav class="wrap pager" aria-label="More case studies">
+    <nav class="wrap pager" aria-label="More projects">
       {
         prev ? (
           <a class="pager-link" href={withBase(`/work/${prev.id}/`)}>
@@ -215,21 +200,6 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
   .need-title {
     font-size: 21px;
     font-weight: 700;
-  }
-  .need ul {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-family: var(--font-sans, system-ui, sans-serif);
-    font-size: 15px;
-    font-weight: 650;
-  }
-  .need ul a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .need ul a:hover {
-    color: var(--pen);
   }
   .need .btn {
     margin-top: 6px;

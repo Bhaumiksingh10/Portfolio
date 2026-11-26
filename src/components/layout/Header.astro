@@ -4,8 +4,6 @@ import { withBase, isActive } from '../../lib/url';
 
 const links = [
   { href: withBase('/work/'), label: 'Work' },
-  { href: withBase('/services/'), label: 'Services' },
-  { href: withBase('/giving-back/'), label: 'Giving back' },
   { href: withBase('/resume/'), label: 'Resume' },
 ];
 const path = Astro.url.pathname;
@@ -27,13 +25,13 @@ const path = Astro.url.pathname;
           ))
         }
         <li class="nav-menu-cta">
-          <a class="btn btn-primary" href={withBase('/contact/')}>Start a project</a>
+          <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
         </li>
       </ul>
     </nav>
 
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm nav-cta" href={withBase('/contact/')}>Start a project</a>
+      <a class="btn btn-primary btn-sm nav-cta" href={withBase('/contact/')}>Get in touch</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" hidden>
         <span class="menu-icon menu-icon--open"><Icon name="menu" /></span>
         <span class="menu-icon menu-icon--close"><Icon name="close" /></span>

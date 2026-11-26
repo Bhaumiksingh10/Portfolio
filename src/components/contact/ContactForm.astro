@@ -2,12 +2,10 @@
 import Icon from '../ui/Icon.astro';
 import CopyEmail from '../ui/CopyEmail.astro';
 import { site } from '../../data/site';
-import { services } from '../../data/services';
-import { budgets, timelines } from '../../data/contact';
 import { absoluteUrl } from '../../lib/url';
 
 const { accessKey, hcaptcha } = site.web3forms;
-const { responseTime } = site.availability;
+const { responseTime } = site.jobSearch;
 if (!accessKey) {
   console.warn('[contact] No Web3Forms access key in src/data/site.ts: showing email links instead of the form.');
 }
@@ -18,7 +16,7 @@ if (!accessKey) {
     <>
       <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-email={site.email}>
         <input type="hidden" name="access_key" value={accessKey} />
-        <input type="hidden" name="subject" value="New project inquiry from your portfolio" />
+        <input type="hidden" name="subject" value="New message from your portfolio" />
         <input type="hidden" name="from_name" value="Portfolio contact form" />
         <input type="hidden" name="redirect" value={absoluteUrl('/thanks/')} />
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display: none" />
@@ -44,57 +42,23 @@ if (!accessKey) {
             <p class="field-error" id="cf-email-error" />
           </div>
 
-          <div class="field field--full">
+          <div class="field">
             <label for="cf-company">
-              Company or website <span class="opt">(optional)</span>
+              Company <span class="opt">(optional)</span>
             </label>
             <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="200" />
           </div>
 
           <div class="field">
-            <label for="cf-service">
-              What do you need?<span class="req" aria-hidden="true">*</span>
+            <label for="cf-role">
+              Role or job link <span class="opt">(optional)</span>
             </label>
-            <select id="cf-service" name="service" required aria-describedby="cf-service-error">
-              <option value="">Choose one…</option>
-              {services.map((service) => (
-                <option value={service.title} data-id={service.id}>
-                  {service.title}
-                </option>
-              ))}
-              <option value="Not sure / something else">Not sure / something else</option>
-              <option value="Joining a Giving Back drive" data-id="volunteer">I'd like to join a Giving Back drive</option>
-            </select>
-            <p class="field-error" id="cf-service-error" />
-          </div>
-
-          <div class="field">
-            <label for="cf-budget">
-              Budget <span class="opt">(optional)</span>
-            </label>
-            <select id="cf-budget" name="budget">
-              <option value="">Select a range…</option>
-              {budgets.map((budget) => (
-                <option value={budget}>{budget}</option>
-              ))}
-            </select>
-          </div>
-
-          <div class="field field--full">
-            <label for="cf-timeline">
-              Timeline <span class="opt">(optional)</span>
-            </label>
-            <select id="cf-timeline" name="timeline">
-              <option value="">When would you like to start?</option>
-              {timelines.map((timeline) => (
-                <option value={timeline}>{timeline}</option>
-              ))}
-            </select>
+            <input id="cf-role" name="role" type="text" maxlength="300" placeholder="e.g. Software Developer" />
           </div>
 
           <div class="field field--full">
             <label for="cf-message">
-              Tell me about your project<span class="req" aria-hidden="true">*</span>
+              Message<span class="req" aria-hidden="true">*</span>
             </label>
             <textarea
               id="cf-message"
@@ -104,11 +68,9 @@ if (!accessKey) {
               minlength="20"
               maxlength="5000"
               aria-describedby="cf-message-hint cf-message-error"
-              placeholder="What are you building, what exists today, and how can I help?"
+              placeholder="Tell me about the role, or what you'd like to talk about."
             />
-            <p class="field-hint" id="cf-message-hint">
-              Links, deadlines and any existing code or designs help me give you a useful reply.
-            </p>
+            <p class="field-hint" id="cf-message-hint">A link to the job description helps me reply with something useful.</p>
             <p class="field-error" id="cf-message-error" />
           </div>
         </div>
@@ -134,7 +96,7 @@ if (!accessKey) {
         </span>
         <h2>Thanks, your message is on its way!</h2>
         <p>
-          I'll reply {responseTime}. If it's urgent, you can also email me at{' '}
+          I'll reply {responseTime}. You can also email me at{' '}
           <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>
@@ -147,11 +109,9 @@ if (!accessKey) {
       <span class="stamp">
         <Icon name="mail" />
       </span>
-      <h2>Email me about your project</h2>
-      <p>
-        Tell me what you're building, what exists today, your timeline and a rough budget. I'll reply {responseTime}.
-      </p>
-      <a class="btn btn-primary btn-lg" href={`mailto:${site.email}?subject=${encodeURIComponent('Project inquiry')}`}>
+      <h2>Email me</h2>
+      <p>Tell me about the role, or send a link to the job description. I'll reply {responseTime}.</p>
+      <a class="btn btn-primary btn-lg" href={`mailto:${site.email}?subject=${encodeURIComponent('Software Developer role')}`}>
         <Icon name="mail" />
         Email me
       </a>

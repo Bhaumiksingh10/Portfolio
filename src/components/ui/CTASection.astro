@@ -8,13 +8,9 @@ interface Props {
   text?: string;
 }
 
-const { status, nextOpening, responseTime } = site.availability;
-const booked = status === 'booked';
 const {
-  title = booked ? "I'm booked right now, but let's talk" : 'Got a project in mind?',
-  text = booked
-    ? `I'm not starting new projects at the moment${nextOpening ? ` (${nextOpening})` : ''}. Send me the details anyway and I'll reply ${responseTime}.`
-    : `Tell me what you're building. I'll reply ${responseTime} with questions, ideas or a quick plan.`,
+  title = 'Hiring a software developer?',
+  text = `I'm open to full-time Software Developer roles. Send me a message and I'll reply ${site.jobSearch.responseTime}.`,
 } = Astro.props;
 ---
 
@@ -25,10 +21,10 @@ const {
       <p>{text}</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href={withBase('/contact/')}>
-          {booked ? 'Get in touch' : 'Start a project'}
+          Get in touch
           <Icon name="arrow-right" />
         </a>
-        <a class="pen-link" href={`mailto:${site.email}`}>or just email me</a>
+        <a class="pen-link" href={withBase(site.resumeUrl)} target="_blank" rel="noopener noreferrer">or download my resume</a>
       </div>
     </div>
   </div>

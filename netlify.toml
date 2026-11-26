@@ -7,6 +7,17 @@
   # Astro 7 needs Node.js 22.12 or newer.
   NODE_VERSION = "22"
 
+# Pages from the old freelance version of the site send visitors somewhere useful.
+[[redirects]]
+  from = "/services/*"
+  to = "/work/"
+  status = 301
+
+[[redirects]]
+  from = "/giving-back/*"
+  to = "/"
+  status = 301
+
 # Long-term caching for hashed files (fonts, CSS, JS, images).
 [[headers]]
   for = "/_astro/*"

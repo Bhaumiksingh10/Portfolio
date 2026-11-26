@@ -22,7 +22,7 @@ const {
 const fullTitle = title ? `${title} · ${site.name}` : site.seo.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = absoluteUrl(image);
-const imageAlt = `${site.name}, freelance backend & web developer`;
+const imageAlt = `${site.name}, ${site.role.toLowerCase()}`;
 ---
 
 <title>{fullTitle}</title>

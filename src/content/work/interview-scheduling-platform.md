@@ -1,34 +1,21 @@
 ---
-title: Smart Interview Scheduling Platform
-summary: Spring Boot platform that replaced manual interview coordination between recruiters and candidates, cutting coordination effort by 40%.
+title: Interview Scheduling Platform
+summary: The backend of a platform where recruiters book interview slots, manage candidates and collect feedback, built in Java and Spring Boot during my CodSoft internship.
 context: internship
-contextLabel: Internship · CodeSoft (remote)
+contextLabel: Internship · CodSoft (remote)
 role: Backend Development Intern
 period: Jul 2025 – Sep 2025
-stack: [Java, Spring Boot, Spring Security, JWT, MySQL, REST APIs]
-metrics:
-  - { value: '40%', label: less manual coordination }
-  - { value: '30%', label: faster backend responses }
-  - { value: '100+', label: active users }
-  - { value: '15+', label: REST APIs }
-services: [backend-apis]
-pdf: https://drive.google.com/file/d/1IdI4IiDmzQh6DVLnGK7uB3uGgbkrH1Py/view?usp=drive_link
-featured: true
-order: 2
+stack: [Java, Spring Boot, Spring Security, JWT, Hibernate / JPA, MySQL]
+featured: false
+order: 4
 ---
 
-## Problem
+## The problem
 
-Manual interview coordination between recruiters and candidates caused scheduling conflicts and lost feedback.
+Coordinating interviews by hand between recruiters, interviewers and candidates leads to clashing slots and lost feedback.
 
-## Solution
+## What I built
 
-Built 15+ REST APIs in Spring Boot for scheduling, candidate management, and feedback workflows, secured with JWT-based role access.
-
-## Outcome
-
-Cut manual coordination effort by 40% and improved backend response times by 30% for 100+ active users.
-
-## Learnings
-
-Gained production experience in JWT auth, role-based access control, and query optimization under real load.
+- REST APIs to book interview slots, manage candidates and collect post-interview feedback, organised into controller, service and repository layers.
+- A MySQL schema modelled as Hibernate/JPA entities linking candidates, interviewers and interview slots, with Spring Data JPA repositories instead of hand-written JDBC.
+- Security with Spring Security and stateless JWT: a custom filter validates the signed token on every request, and role-based access control limits each role to its own endpoints.

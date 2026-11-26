@@ -89,21 +89,20 @@ const og = h(
     h(
       'div',
       { style: { display: 'flex', flexDirection: 'column', fontFamily: 'Archivo', fontWeight: 900, fontSize: 64, lineHeight: 1.05, letterSpacing: -1.5 } },
+      text('I build and ship', {}),
       h(
         'div',
         { style: { display: 'flex' } },
-        'I build ',
-        h('span', { style: { backgroundColor: C.marker, padding: '0 6px' } }, 'backends,'),
+        h('span', { style: { backgroundColor: C.marker, padding: '0 6px' } }, 'full-stack'),
       ),
-      text('integrations &', {}),
-      text('web apps.', {}),
+      text('software.', {}),
     ),
-    text('the parts of an app nobody sees, but everyone relies on', { fontFamily: 'Kalam', fontWeight: 700, fontSize: 24, color: C.pen, transform: 'rotate(-1.5deg)' }),
+    text('frontend, backend, APIs, LLMs: whatever the job needs', { fontFamily: 'Kalam', fontWeight: 700, fontSize: 24, color: C.pen, transform: 'rotate(-1.5deg)' }),
     h(
       'div',
       { style: { display: 'flex', flexDirection: 'column', gap: 2, marginTop: 8, fontFamily: 'Archivo', fontWeight: 500, fontSize: 20, color: C.ink2 } },
-      text('Freelance backend & web developer · India', {}),
-      text('Java · Spring Boot · Node.js', { color: C.pen, fontWeight: 700 }),
+      text('Software Developer · Noida, India', {}),
+      text('Java · Spring Boot · Node.js · Angular', { color: C.pen, fontWeight: 700 }),
     ),
   ),
   // taped polaroid

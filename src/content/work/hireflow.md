@@ -1,31 +1,20 @@
 ---
-title: HireFlow — Recruitment Workflow Automation
-summary: One platform for recruiters to track applications, coordinate interviews and manage candidates, built on 20+ REST APIs and an indexed PostgreSQL schema.
+title: HireFlow — Recruitment Workflow Platform
+summary: One platform for recruiters to track applications, coordinate interviews and manage candidates, built in Spring Boot on an indexed PostgreSQL schema.
 context: personal
-contextLabel: Personal project # PLACEHOLDER: confirm how to describe this project
+contextLabel: Personal project
 role: Backend developer
+period: Jan 2026 – Mar 2026
 stack: [Java, Spring Boot, PostgreSQL, JWT, REST APIs]
-metrics:
-  - { value: '20+', label: REST APIs }
-  - { value: '3', label: user roles with secure access }
-services: [backend-apis, web-apps]
-pdf: https://drive.google.com/file/d/14IXsz8tr6TR6bFSRtYvezARZXjl6gomj/view?usp=drive_link
-featured: true
-order: 3
+featured: false
+order: 6
+# Add `repo: <GitHub link>` once the code is public.
 ---
 
-## Problem
+## The problem
 
-Recruiters needed one platform to track applications, coordinate interviews, and manage candidates across roles.
+Recruiters needed one place to track applications, coordinate interviews and manage candidates across roles.
 
-## Solution
+## What I built
 
-Built 20+ REST APIs in Spring Boot with an indexed PostgreSQL schema for fast candidate search and filtering across recruitment stages.
-
-## Outcome
-
-Delivered an end-to-end platform with role-based, JWT-secured access for recruiters, admins, and candidates.
-
-## Learnings
-
-Deepened experience in schema design, indexing strategy, and structuring auth across multiple user roles.
+REST APIs in Spring Boot on an indexed PostgreSQL schema for candidate search and filtering across recruitment stages, with JWT-secured, role-based access for recruiters, admins and candidates.

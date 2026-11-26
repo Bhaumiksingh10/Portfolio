@@ -1,28 +1,30 @@
 ---
-title: IntelliLib — Digital Library Management System
-summary: Library platform that automates catalog management and book issuance, built around a published ANN-based recommendation engine that won Best Paper.
+title: IntelliLib — Digital Library Platform
+summary: A Spring Boot and MongoDB library platform for catalog management, book issuing and returns, with an ANN-based book recommendation model whose research won Best Paper.
 context: research
-contextLabel: Research project
-role: Developer & researcher
-stack: [Spring Boot, MongoDB, ANN recommendation, JWT]
+contextLabel: Project & research
+role: Developer & co-author
+period: Jun 2025 – Jan 2026
+stack: [Java, Spring Boot, MongoDB, REST APIs, ANN recommendation]
 metrics:
   - { value: '88.6%', label: recommendation accuracy }
   - { value: '0.77', label: precision at 10 (P@10) }
 badge: Best Paper Award
-services: [web-apps]
-featured: false
-order: 4
+repo: https://github.com/Bhaumiksingh10/IntelliLib
+featured: true
+order: 3
 # Add `pdf: <link to the paper>` and `pdfLabel: Research paper (PDF)` to show the paper button.
 ---
 
-## Problem
+## The problem
 
-Libraries needed a centralized way to manage their catalog and book issuance, and readers needed help finding relevant books.
+Libraries need one place to manage their catalog and book issuing, and readers need help finding books worth reading.
 
-## Solution
+## What I built
 
-Built a centralized library platform with Spring Boot and MongoDB that automates catalog management and book issuance, secured with JWT, with an ANN-based recommendation engine at its core.
+- A Spring Boot REST backend on MongoDB for books, members, admins, issuing and returns, organised into controller, service and repository layers.
+- Co-authored research on an ANN-based recommendation model that suggests relevant books to each member.
 
 ## Outcome
 
-The recommendation engine reached 88.6% accuracy with a P@10 of 0.77. The research was presented at the International Symposium on AI Frontiers 2.0, where it won the Best Paper award.
+The recommendation model reached 88.6% accuracy and a Precision@10 of 0.77. Our paper won the Best Paper award at the International Symposium on AI Frontiers 2.0.

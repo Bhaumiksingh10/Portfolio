@@ -1,18 +1,15 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { site, whatsappUrl } from '../../data/site';
+import { site } from '../../data/site';
 import { withBase } from '../../lib/url';
 
 const year = new Date().getFullYear();
 const links = [
   { href: withBase('/'), label: 'Home' },
   { href: withBase('/work/'), label: 'Work' },
-  { href: withBase('/services/'), label: 'Services' },
-  { href: withBase('/giving-back/'), label: 'Giving back' },
   { href: withBase('/resume/'), label: 'Resume' },
   { href: withBase('/contact/'), label: 'Contact' },
 ];
-const whatsapp = whatsappUrl();
 ---
 
 <footer class="site-footer">
@@ -44,13 +41,6 @@ const whatsapp = whatsappUrl();
         <a href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}>
           <Icon name="mail" />
         </a>
-        {
-          whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)">
-              <Icon name="whatsapp" />
-            </a>
-          )
-        }
       </div>
     </div>
     <div class="footer-bottom">

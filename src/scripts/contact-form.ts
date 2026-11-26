@@ -7,8 +7,7 @@ type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 const MISSING: Record<string, string> = {
   name: 'Please enter your name.',
   email: 'Please enter your email address.',
-  service: 'Please choose what you need help with.',
-  message: 'Please tell me a little about your project.',
+  message: 'Please write a short message.',
 };
 
 function errorMessage(field: Field): string {
@@ -34,14 +33,6 @@ export function initContactForm(form: HTMLFormElement) {
   let attempted = false;
 
   form.noValidate = true;
-
-  // Preselect the service when arriving from a "Discuss your project" link, e.g. /contact/?service=web-apps
-  const wanted = new URLSearchParams(window.location.search).get('service');
-  const serviceSelect = form.querySelector<HTMLSelectElement>('select[name="service"]');
-  if (wanted && serviceSelect) {
-    const option = Array.from(serviceSelect.options).find((o) => o.dataset.id === wanted);
-    if (option) serviceSelect.value = option.value;
-  }
 
   const validate = (field: Field): boolean => {
     const message = errorMessage(field);
@@ -86,15 +77,13 @@ export function initContactForm(form: HTMLFormElement) {
     const body = [
       `Name: ${payload.name ?? ''}`,
       `Company: ${payload.company || '-'}`,
-      `Need: ${payload.service || '-'}`,
-      `Budget: ${payload.budget || '-'}`,
-      `Timeline: ${payload.timeline || '-'}`,
+      `Role: ${payload.role || '-'}`,
       '',
       payload.message ?? '',
     ].join('\n');
     const link = document.createElement('a');
     link.className = 'text-link';
-    link.href = `mailto:${email}?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`;
+    link.href = `mailto:${email}?subject=${encodeURIComponent('Message from your portfolio')}&body=${encodeURIComponent(body)}`;
     link.textContent = 'send it by email instead';
 
     const text = document.createElement('p');
@@ -125,7 +114,7 @@ export function initContactForm(form: HTMLFormElement) {
     data.forEach((value, key) => {
       if (typeof value === 'string' && key !== 'redirect') payload[key] = value.trim();
     });
-    payload.subject = `New inquiry: ${payload.service || 'Project'} from ${payload.name}`;
+    payload.subject = `Portfolio message from ${payload.name}${payload.company ? ` (${payload.company})` : ''}`;
 
     setBusy(true);
     try {

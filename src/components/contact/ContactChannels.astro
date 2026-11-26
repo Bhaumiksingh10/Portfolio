@@ -2,26 +2,30 @@
 import Icon from '../ui/Icon.astro';
 import CopyEmail from '../ui/CopyEmail.astro';
 import type { IconName } from '../../lib/icons';
-import { site, whatsappUrl } from '../../data/site';
-import { nextSteps } from '../../data/contact';
+import { site } from '../../data/site';
+import { withBase } from '../../lib/url';
 
-const { availability } = site;
-const whatsapp = whatsappUrl();
+const { jobSearch } = site;
+const linkedinHandle = site.socials.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '').replace(/\/$/, '');
+const githubHandle = site.socials.github.replace(/^https?:\/\/(www\.)?github\.com\//, '').replace(/\/$/, '');
 
-const channels = [
-  whatsapp && { icon: 'whatsapp', label: 'WhatsApp', value: 'Chat with me', href: whatsapp },
-  site.calUrl && { icon: 'calendar', label: 'Book a call', value: 'Free intro call', href: site.calUrl },
-  { icon: 'linkedin', label: 'LinkedIn', value: 'bhaumik-singh-chauhan', href: site.socials.linkedin },
-  { icon: 'github', label: 'GitHub', value: 'Bhaumiksingh10', href: site.socials.github },
-].filter(Boolean) as { icon: IconName; label: string; value: string; href: string }[];
+const channels: { icon: IconName; label: string; value: string; href: string }[] = [
+  { icon: 'download', label: 'Resume', value: 'one-page PDF', href: withBase(site.resumeUrl) },
+  { icon: 'linkedin', label: 'LinkedIn', value: linkedinHandle, href: site.socials.linkedin },
+  { icon: 'github', label: 'GitHub', value: githubHandle, href: site.socials.github },
+];
 ---
 
 <aside class="channels" aria-label="Other ways to reach me">
-  <div class="sticky avail">
-    <p class="avail-title">{availability.labels[availability.status]}</p>
-    <p>{availability.hours}</p>
-    <p>Replies {availability.responseTime}</p>
-  </div>
+  {
+    jobSearch.open && (
+      <div class="sticky avail">
+        <p class="avail-title">{jobSearch.label}</p>
+        <p>{jobSearch.detail}</p>
+        <p>Replies {jobSearch.responseTime}</p>
+      </div>
+    )
+  }
 
   <div class="index-card other tilt-2">
     <span class="tab label">Prefer another way?</span>
@@ -44,25 +48,6 @@ const channels = [
         ))
       }
     </ul>
-  </div>
-
-  <div class="next">
-    <h2 class="label">What happens next</h2>
-    <ol>
-      {
-        nextSteps.map((step, index) => (
-          <li>
-            <span class="num hand" aria-hidden="true">
-              {index + 1}.
-            </span>
-            <span>
-              <strong>{step.title}</strong>
-              <span>{step.text}</span>
-            </span>
-          </li>
-        ))
-      }
-    </ol>
   </div>
 </aside>
 
@@ -111,6 +96,7 @@ const channels = [
     gap: 12px;
     font-size: 14.5px;
     color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
   .channel strong {
     color: var(--ink);
@@ -118,35 +104,5 @@ const channels = [
   .channel:hover,
   .channel:hover strong {
     color: var(--pen);
-  }
-  .next ol {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 14px;
-  }
-  .next .label {
-    color: var(--ink);
-  }
-  .next li {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 8px;
-  }
-  .num {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .next li > span:last-child {
-    display: flex;
-    flex-direction: column;
-    font-size: 14.5px;
-    color: var(--ink-2);
-    line-height: 1.5;
-  }
-  .next strong {
-    color: var(--ink);
-    font-size: 15.5px;
   }
 </style>

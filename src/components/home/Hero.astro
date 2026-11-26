@@ -7,13 +7,13 @@ import Portrait from '../ui/Portrait.astro';
 import { site } from '../../data/site';
 import { withBase } from '../../lib/url';
 
-const { hero, availability } = site;
+const { hero, jobSearch } = site;
 ---
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <p class="label">{site.name} · Freelance backend &amp; web developer · {site.location}</p>
+      <p class="label">{site.name} · {site.role} · {site.location}</p>
       <PageCorner page="01" />
     </div>
 
@@ -23,21 +23,30 @@ const { hero, availability } = site;
         <HandNote>{hero.note}</HandNote>
         <p class="hero-intro">{hero.intro}</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-lg" href={withBase('/contact/')}>
-            Start a project
+          <a class="btn btn-primary btn-lg" href={withBase('/work/')}>
+            See my work
             <Icon name="arrow-right" />
           </a>
-          <a class="pen-link" href={withBase('/work/')}>see my work first</a>
+          <a class="btn btn-ghost btn-lg" href={withBase(site.resumeUrl)} target="_blank" rel="noopener noreferrer">
+            <Icon name="download" />
+            Resume
+          </a>
         </div>
-        <p class="hero-meta">Replies {availability.responseTime} · Clients in India &amp; worldwide</p>
+        <p class="hero-meta">
+          Replies {jobSearch.responseTime} · <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
       </div>
 
       <div class="hero-visual">
         <Portrait variant="polaroid" priority />
-        <p class="sticky hero-sticky">
-          <strong>{availability.labels[availability.status]}</strong>
-          <span>{availability.hours}</span>
-        </p>
+        {
+          jobSearch.open && (
+            <p class="sticky hero-sticky">
+              <strong>{jobSearch.label}</strong>
+              <span>{jobSearch.detail}</span>
+            </p>
+          )
+        }
       </div>
     </div>
   </div>
@@ -75,6 +84,7 @@ const { hero, availability } = site;
     margin-top: 22px;
     font-size: 14.5px;
     color: var(--ink-3);
+    overflow-wrap: anywhere;
   }
   .hero-visual {
     position: relative;
@@ -89,7 +99,7 @@ const { hero, availability } = site;
     position: absolute;
     left: -64px;
     bottom: 0;
-    width: 170px;
+    width: 180px;
     margin: 0;
     font-size: 17px;
     transform: rotate(-4deg);
@@ -115,7 +125,7 @@ const { hero, availability } = site;
       position: relative;
       left: auto;
       bottom: auto;
-      width: 180px;
+      width: 190px;
       margin: -12px -14px 0 auto;
     }
   }

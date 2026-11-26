@@ -6,13 +6,18 @@ export interface SkillGroup {
   items: string[];
 }
 
+// Only list what you've used in real work or projects: interviewers ask about every item.
 export const skills: SkillGroup[] = [
-  { title: 'Languages', icon: 'code', items: ['Java', 'Python', 'SQL', 'JavaScript'] },
+  { title: 'Languages', icon: 'code', items: ['Java', 'TypeScript', 'JavaScript', 'SQL'] },
   {
-    title: 'Backend & Frameworks',
-    icon: 'stack',
-    items: ['Spring Boot / MVC', 'Spring Security', 'Hibernate ORM', 'Node.js / Express', 'REST APIs'],
+    title: 'Backend',
+    icon: 'server',
+    items: ['Spring Boot', 'Spring Security', 'Hibernate / JPA', 'Node.js / Express', 'REST APIs', 'JWT'],
   },
-  { title: 'Databases & Cloud', icon: 'database', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'AWS S3', 'Docker'] },
-  { title: 'Tools', icon: 'gear', items: ['Git & GitHub', 'Postman', 'IntelliJ IDEA', 'VS Code'] },
+  { title: 'Frontend', icon: 'layers', items: ['Angular 17', 'React', 'Astro', 'Tailwind CSS', 'HTML / CSS'] },
+  {
+    title: 'Data, AI & tools',
+    icon: 'database',
+    items: ['MySQL', 'PostgreSQL', 'MongoDB', 'LLM APIs (OpenRouter)', 'Meta & WhatsApp APIs', 'Git & GitHub', 'Postman'],
+  },
 ];

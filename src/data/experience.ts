@@ -1,4 +1,4 @@
-// Work history, newest first. The current employer is intentionally not named.
+// Work history, newest first. Keep it the same as your resume and LinkedIn.
 export interface Experience {
   role: string;
   org: string;
@@ -11,29 +11,22 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    role: 'Software Developer',
-    org: 'SaaS product company',
-    type: 'Full-time',
-    period: '2026 – Present', // PLACEHOLDER: add your start month
+    role: 'Software Developer Trainee',
+    org: 'Oraqosoft IT Solutions',
+    type: 'Trainee',
+    period: 'Jul 2026 – Present',
+    location: 'Noida',
     current: true,
     summary:
-      'Building and maintaining backend services and third-party integrations for a SaaS product used by businesses.', // PLACEHOLDER
-  },
-  {
-    role: 'Software Development Engineer Intern',
-    org: 'SaaS product company',
-    type: 'Internship',
-    period: 'Apr 2026 – Aug 2026',
-    summary:
-      'Built the Node.js/Express backend for a WhatsApp Business platform, including Meta Marketing API integration for campaign management and Ad Account mapping.',
+      'Full-stack features for a production multi-tenant WhatsApp Business SaaS on Angular 17, Node.js/Express and MySQL: Meta Embedded Signup and Marketing API integrations, an LLM-powered resume-tailoring API, and password security across the stack. Caught a cross-tenant data-isolation bug in code review before it was adopted.',
   },
   {
     role: 'Backend Development Intern',
-    org: 'CodeSoft',
+    org: 'CodSoft',
     type: 'Internship',
     period: 'Jul 2025 – Sep 2025',
     location: 'Remote',
     summary:
-      'Built a Smart Interview Scheduling Platform in Spring Boot: 15+ REST APIs, JWT auth, and MySQL query tuning for 100+ active users.',
+      'Built the backend of an interview-scheduling platform in Java and Spring Boot: REST APIs for interview slots, candidates and feedback, Hibernate/JPA on MySQL, and Spring Security with JWT and role-based access.',
   },
 ];
