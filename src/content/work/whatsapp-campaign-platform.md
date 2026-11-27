@@ -3,7 +3,7 @@ title: WhatsApp Business SaaS at Oraqosoft
 summary: Full-stack features for a production multi-tenant WhatsApp Business platform, from Meta API integrations to an LLM-powered API, on Angular 17, Node.js/Express and MySQL.
 context: employment
 contextLabel: Oraqosoft · Current role
-role: Software Developer Trainee
+role: Software Developer
 period: Jul 2026 – Present
 stack: [Angular 17, Node.js, Express, MySQL, Meta Marketing API, OpenRouter]
 featured: true

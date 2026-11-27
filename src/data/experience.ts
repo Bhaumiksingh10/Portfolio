@@ -11,9 +11,9 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    role: 'Software Developer Trainee',
+    role: 'Software Developer',
     org: 'Oraqosoft IT Solutions',
-    type: 'Trainee',
+    type: 'Full-time',
     period: 'Jul 2026 – Present',
     location: 'Noida',
     current: true,
